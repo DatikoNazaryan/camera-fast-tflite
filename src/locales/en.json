@@ -1,4 +1,7 @@
 {
+  "recognitionModelLoading": "Starting recognition…",
+  "recognitionModelError": "Recognition could not start. Reopen the camera.",
+  "networkConnectionError": "Cannot connect to the server. Check your internet connection and try again.",
   "graduationWork": "Graduation Project • 2027",
   "homeTitle": "AI Recognition System",
   "homeSubtitle": "An intelligent mobile system for real-time object identification and voice feedback.\n",
@@ -49,6 +52,7 @@
     "avatarUpdated": "Avatar updated successfully",
     "failedToUpdateName": "Failed to update name",
     "failedToUpdatePassword": "Failed to update password",
+    "failedToDeleteAccount": "Failed to delete account. Please try again.",
     "title": "Settings",
     "account": "Account",
     "changeName": "Change Name",

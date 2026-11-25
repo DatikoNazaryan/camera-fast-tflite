@@ -240,23 +240,14 @@ export default function SettingsScreen() {
               </Text>
             </View>
           </View>
-
           <AccountSection
-            onChangeName={() =>
-              setModalType('name')
-            }
-            onChangePassword={() =>
-              setModalType('password')
-            }
+            onChangeName={() => setModalType('name')}
+            onChangePassword={() => setModalType('password')}
           />
-
           <LanguageSection
             language={language}
-            onChangeLanguage={
-              handleChangeLanguage
-            }
+            onChangeLanguage={handleChangeLanguage}
           />
-
           <DangerSection
             onLogout={() =>
               setModalType('logout')

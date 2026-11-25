@@ -138,3 +138,42 @@ Join our community of developers creating universal apps.
 
 - [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+
+
+## Standalone Android APK with Render
+
+The backend lives in `../object-recognition-api`. Deploy it first using that
+repository's `render.yaml` and deployment instructions. The mobile app only needs
+the public HTTPS URL; database credentials and JWT secrets stay on the backend.
+
+### One API URL
+
+For local development or a local APK build, copy `.env.example` to `.env.local`
+and replace the example with the **actual** URL assigned by Render:
+
+```dotenv
+EXPO_PUBLIC_API_URL=https://smart-sight-api.onrender.com
+```
+
+Use the origin only, without `/api`. API calls, history images and avatars all
+use this same setting. Release builds require an HTTPS URL.
+
+EAS cloud builds already inherit the deployed API URL from `build.base.env`
+in `eas.json`. All three build profiles extend it, so no separate cloud variable
+is needed. Git-ignored `.env.local` controls local development.
+The `eas-build-post-install` check rejects a missing or non-HTTPS release URL.
+When moving the backend, update `build.base.env.EXPO_PUBLIC_API_URL` and `.env.local`.
+
+```bash
+eas build --platform android --profile preview
+```
+
+The existing `preview` profile produces an installable APK with the JavaScript
+bundle included. After installing it, neither Metro nor a backend on your
+computer needs to run. Login, history and uploads still need internet access.
+Changing the URL requires rebuilding the APK (or a separately configured update).
+
+Render Free sleeps after 15 idle minutes; a first request can take about a minute.
+The API client allows up to 120 seconds. Test the installed APK over mobile data
+with Metro and the local backend stopped: register/login, save a recognition,
+open its image and change the avatar. Repeat after a Render restart.

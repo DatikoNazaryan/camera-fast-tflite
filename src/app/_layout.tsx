@@ -25,8 +25,6 @@ function AppContent() {
   const token = useAppSelector((state) => state.AuthenticationReduce.token,);
 
 
-  console.log(token);
-
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <BottomSheetModalProvider>
@@ -39,11 +37,13 @@ function AppContent() {
             }
           >
             <Stack screenOptions={{ headerShown: false }}>
-              {token ? (
+              <Stack.Protected guard={!!token}>
                 <Stack.Screen name="(tabs)" />
-              ) : (
+                <Stack.Screen name="camera" />
+              </Stack.Protected>
+              <Stack.Protected guard={!token}>
                 <Stack.Screen name="registration" />
-              )}
+              </Stack.Protected>
             </Stack>
             <FilePickerModal/>
             <StatusBar style="auto"/>

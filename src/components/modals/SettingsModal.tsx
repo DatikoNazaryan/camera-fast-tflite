@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  ActivityIndicator,
   Modal,
   Pressable,
   StyleSheet,
@@ -63,6 +64,10 @@ export default function SettingsModal(props: SettingsModalProps) {
   };
 
   const handleClose = () => {
+    if (loading) {
+      return;
+    }
+
     setShowNewPassword(false);
     setShowConfirmPassword(false);
     onClose();
@@ -246,6 +251,7 @@ export default function SettingsModal(props: SettingsModalProps) {
                 <Pressable
                   style={styles.cancelButton}
                   onPress={handleClose}
+                  disabled={loading}
                 >
                   <Text style={styles.cancelButtonText}>
                     {t('common.cancel')}
@@ -255,6 +261,7 @@ export default function SettingsModal(props: SettingsModalProps) {
                 <Pressable
                   style={styles.confirmButton}
                   onPress={onLogout}
+                  disabled={loading}
                 >
                   <Ionicons
                     name="log-out-outline"
@@ -301,6 +308,7 @@ export default function SettingsModal(props: SettingsModalProps) {
                 <Pressable
                   style={styles.cancelButton}
                   onPress={handleClose}
+                  disabled={loading}
                 >
                   <Text
                     style={
@@ -316,20 +324,24 @@ export default function SettingsModal(props: SettingsModalProps) {
                     styles.deleteConfirmButton
                   }
                   onPress={onDeleteAccount}
+                  disabled={loading}
+                  accessibilityState={{ disabled: loading, busy: loading }}
                 >
-                  <Ionicons
-                    name="trash-outline"
-                    size={19}
-                    color="#ef4444"
-                  />
+                  {loading ? (
+                    <ActivityIndicator color="#ef4444" />
+                  ) : (
+                    <>
+                      <Ionicons
+                        name="trash-outline"
+                        size={19}
+                        color="#ef4444"
+                      />
 
-                  <Text
-                    style={
-                      styles.deleteConfirmText
-                    }
-                  >
-                    {t('common.delete')}
-                  </Text>
+                      <Text style={styles.deleteConfirmText}>
+                        {t('common.delete')}
+                      </Text>
+                    </>
+                  )}
                 </Pressable>
               </View>
             </View>

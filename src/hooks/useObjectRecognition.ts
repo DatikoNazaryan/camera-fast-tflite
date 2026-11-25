@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState, useMemo } from 'react';
 import { Platform } from 'react-native';
 import { Camera, runAtTargetFps, useFrameProcessor } from 'react-native-vision-camera';
-import { useTensorflowModel } from 'react-native-fast-tflite';
+import { loadTensorflowModel, type TensorflowPlugin } from 'react-native-fast-tflite';
+import { Asset } from 'expo-asset';
 import { useResizePlugin } from 'vision-camera-resize-plugin';
 import { useRunOnJS } from 'react-native-worklets-core';
 import * as FileSystem from 'expo-file-system/legacy';
@@ -48,10 +49,47 @@ export const useObjectRecognition = ({ isSpeechEnabled, }: UseObjectRecognitionP
   const [recognizedImage, setRecognizedImage] = useState<string | null>(null);
   const [recognizedName, setRecognizedName] = useState<string | null>(null);
   const [recognizedConfidence, setRecognizedConfidence] = useState<number | null>(null);
-  const objectDetection = useTensorflowModel(
-    require('@/assets/model/my-model.tflite'),
-    Platform.OS === 'ios' ? ['core-ml'] : [],
-  );
+  const [objectDetection, setObjectDetection] = useState<TensorflowPlugin>({
+    state: 'loading',
+    model: undefined,
+  });
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadModel = async () => {
+      try {
+        // Android release bundles resolve require() to a resource name, which
+        // TFLite's URL loader cannot read. Expo copies that resource to a real
+        // local file; this also works offline in the installed APK.
+        const asset = await Asset.fromModule(
+          require('@/assets/model/my-model.tflite'),
+        ).downloadAsync();
+
+        if (!asset.localUri?.startsWith('file://')) {
+          throw new Error('The bundled recognition model is not available as a local file.');
+        }
+
+        const loadedModel = await loadTensorflowModel(
+          { url: asset.localUri },
+          Platform.OS === 'ios' ? ['core-ml'] : [],
+        );
+
+        if (!cancelled) {
+          setObjectDetection({ state: 'loaded', model: loadedModel });
+          console.info('Recognition model loaded from the local bundle.');
+        }
+      } catch (error) {
+        if (!cancelled) {
+          console.error('Failed to load the bundled recognition model:', error);
+          setObjectDetection({ state: 'error', model: undefined, error: error as Error });
+        }
+      }
+    };
+
+    void loadModel();
+    return () => { cancelled = true; };
+  }, []);
   const model =
     objectDetection.state === 'loaded'
       ? objectDetection.model
@@ -345,6 +383,7 @@ export const useObjectRecognition = ({ isSpeechEnabled, }: UseObjectRecognitionP
     frameProcessor,
     isScanning,
     predictedValue,
+    modelState: objectDetection.state,
     recognizedImage,
     recognizedName,
     recognizedConfidence,

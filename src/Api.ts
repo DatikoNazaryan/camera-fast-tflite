@@ -11,10 +11,17 @@ import {
 import qs from 'query-string';
 import { UserRegisterRequest, UserLoginRequest, UpdateUserRequest } from '@/src/types/user';
 
-export const API_URL = 'http://192.168.31.5:3000';
+export const API_URL = (
+  process.env.EXPO_PUBLIC_API_URL || ''
+).trim().replace(/\/+$/, '');
+
+if (!API_URL || (!__DEV__ && !API_URL.startsWith('https://'))) {
+  throw new Error('Set EXPO_PUBLIC_API_URL to your HTTPS backend URL before building the app.');
+}
 
 const api = axios.create({
   baseURL: API_URL,
+  timeout: __DEV__ ? 15_000 : 120_000,
   adapter: 'fetch',
   env: {
     fetch: (request) => {

@@ -5,7 +5,7 @@ import {
   View,
   Pressable,
   KeyboardAvoidingView,
-  Platform,
+  Platform, ActivityIndicator,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -38,11 +38,11 @@ export default function LoginScreen() {
     );
 
     if (!payload.success) {
-      Toast.show(payload.message || '', 5);
+      Toast.show(payload.message || t('networkConnectionError'), 5);
     }
 
     setIsLoading(false);
-  }, [email, password, dispatch]);
+  }, [email, password, dispatch, t]);
 
   return (
     <KeyboardAvoidingView
@@ -119,12 +119,9 @@ export default function LoginScreen() {
             style={styles.buttonSpacing}
             onPress={handleLogin}
             disabled={isLoading}
+            loading={isLoading}
           >
-            {isLoading
-              ? 'Signing in...'
-              : t('login', {
-                defaultValue: 'Sign In',
-              })}
+            {t('login', { defaultValue: 'Sign In', })}
           </Button>
         </View>
       </LinearGradient>

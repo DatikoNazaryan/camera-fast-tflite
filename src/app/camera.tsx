@@ -9,6 +9,7 @@ import {
 } from 'react-native-vision-camera';
 import { useIsFocused, useRouter } from 'expo-router';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import CameraPermission from '@/src/components/camera/CameraPermission';
 import CameraUnavailable from '@/src/components/camera/CameraUnavailable';
 import CameraTopBar from '@/src/components/camera/CameraTopBar';
@@ -19,6 +20,7 @@ import { useObjectRecognition } from '@/src/hooks/useObjectRecognition';
 import useAppState from "@src/hooks/useAppState";
 
 export default function CameraScreen() {
+  const { t } = useTranslation();
   const router = useRouter();
   const { hasPermission, requestPermission, } = useCameraPermission();
   const device = useCameraDevice('back');
@@ -30,6 +32,7 @@ export default function CameraScreen() {
     frameProcessor,
     isScanning,
     predictedValue,
+    modelState,
     recognizedImage,
     recognizedName,
     recognizedConfidence,
@@ -74,11 +77,11 @@ export default function CameraScreen() {
             }
           />
 
-          {predictedValue && (
-            <RecognitionLabel
-              value={predictedValue}
-            />
-          )}
+          <RecognitionLabel value={
+            modelState === 'error' ? t('recognitionModelError')
+              : modelState === 'loading' ? t('recognitionModelLoading')
+                : predictedValue || t('searching')
+          } />
         </>
       )}
 

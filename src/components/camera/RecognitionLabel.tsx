@@ -27,6 +27,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 60,
     alignSelf: 'center',
+    maxWidth: '90%',
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: 'rgba(15, 23, 42, 0.85)',
@@ -47,6 +48,8 @@ const styles = StyleSheet.create({
   },
 
   text: {
+    flexShrink: 1,
+    textAlign: 'center',
     color: '#fff',
     fontSize: 20,
     fontWeight: '600',
