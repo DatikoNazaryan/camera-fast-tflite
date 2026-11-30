@@ -1,3 +1,5 @@
+import 'moment/locale/hy-am';
+import 'moment/locale/ru';
 import {
   useCallback,
   useRef,
@@ -27,7 +29,9 @@ import { useAppDispatch, useAppSelector } from '@/src/store';
 import { API_URL } from '@src/Api';
 
 export default function HistoryScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const language = (i18n.resolvedLanguage || i18n.language).split('-')[0];
+  const dateLocale = language === 'hy' ? 'hy-am' : language === 'ru' ? 'ru' : 'en';
   const dispatch = useAppDispatch();
   const safeAreaInsets = useSafeAreaInsets();
   const history = useAppSelector((state) => state.recognitionReduce.recognitions);
@@ -261,7 +265,7 @@ export default function HistoryScreen() {
               {item.name}
             </Text>
             <Text style={styles.date}>
-              {moment(item.createdAt).format('D MMMM, HH:mm')}
+              {moment(item.createdAt).locale(dateLocale).format('D MMMM, HH:mm')}
             </Text>
           </View>
 
