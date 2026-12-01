@@ -1,0 +1,13 @@
+40
+ՀԱՎԵԼՎԱԾՆԵՐ
+Հավելված 1 Ճանաչման մոդելի և ռեսուրսների նույնականացումը
+Մոդելի  ֆայլ՝  assets/model/my-model.tflite։  SHA-256  հսկիչ  գումար՝  
+9400671e04685f5277edd3052a311cc51533de9da94255c52ebde1e18484c77c։  Ֆայլի  չափ՝  3 
+770  391  բայթ։  Նկարագրության  դաշտ՝  TOCO  Converted.։  Մուտքային  տենզոր՝  
+normalized_input_image_tensor, uint8, [1, 224, 224, 3], scale ≈ 0.0078431377, zero_point =  
+128։ Ելքային տենզոր՝ sigmoid, uint8, [1, 631], scale = 0.00390625, zero_point = 0։
+Բջջային  նախագծում  օգտագործվող  ռեսուրսների  հիմնական  ուղիներն  են  
+assets/lables/labelsEn.json, assets/lables/labelsHy.json, assets/lables/labelsRu.json, assets/tts/hy 
+և src/services/tts/hyClips.ts։ Յուրաքանչյուր լեզվի ցանկը պարունակում է 631 գրառում։  
+Ռեսուրսների  նույնականացումն  անհրաժեշտ  է  արդյունքների  հետագա  
+համեմատության և նոր տարբերակի հետ չշփոթելու համար։

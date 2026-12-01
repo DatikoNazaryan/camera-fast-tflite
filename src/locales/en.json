@@ -79,5 +79,18 @@
       "nameChanged": "Name changed successfully",
       "passwordChanged": "Password changed successfully"
     }
+  },
+  "historyDetail": {
+    "title": "Recognition details",
+    "back": "Back",
+    "open": "View {{name}}",
+    "loading": "Loading recognition…",
+    "notFound": "This recognition could not be found.",
+    "loadError": "Could not load this recognition. Check your connection and try again.",
+    "retry": "Try again",
+    "noImage": "Image unavailable",
+    "object": "Recognized object",
+    "confidence": "Confidence",
+    "date": "Recognition date"
   }
 }

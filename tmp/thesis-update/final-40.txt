@@ -1,0 +1,22 @@
+ՕԳՏԱԳՈՐԾՎԱԾ ԳՐԱԿԱՆՈՒԹՅԱՆ ՑԱՆԿ
+1. Liu W., Anguelov D., Erhan D. et al. SSD: Single Shot MultiBox Detector. ECCV, 2016.
+https://arxiv.org/abs/1512.02325 (դիտվել է՝ 21.11.2026)։
+2. Howard A. G., Zhu M., Chen B. et al. MobileNets: Efficient Convolutional Neural Networks for
+Mobile Vision Applications. 2017. https://arxiv.org/abs/1704.04861 (դիտվել է՝ 21.11.2026)։
+3. Google AI Edge. LiteRT 8-bit quantization specification.
+https://developers.google.com/edge/litert/conversion/tensorflow/quantization/quantization_spec
+(դիտվել է՝ 21.11.2026)։
+4. React Native. About the New Architecture. https://reactnative.dev/architecture/landing-page
+(դիտվել է՝ 21.11.2026)։
+5. Margelo. react-native-fast-tflite. https://github.com/margelo/react-native-fast-tflite (դիտվել է՝
+21.11.2026)։
+6. Jones M., Bradley J., Sakimura N. JSON Web Token (JWT). RFC 7519, 2015.
+https://www.rfc-editor.org/rfc/rfc7519 (դիտվել է՝ 21.11.2026)։
+7. Expo. SecureStore. https://docs.expo.dev/versions/latest/sdk/securestore/ (դիտվել է՝ 21.11.2026)։
+8. Express. Using middleware. https://expressjs.com/en/guide/using-middleware/ (դիտվել է՝
+21.11.2026)։
+9. Render. Web Services. https://render.com/docs/web-services (դիտվել է՝ 01.12.2026)։
+10. Render. Deploy for Free. https://render.com/docs/free (դիտվել է՝ 01.12.2026)։
+11. Neon. Connect from any application. https://neon.com/docs/connect/connect-from-any-app
+(դիտվել է՝ 01.12.2026)։
+40

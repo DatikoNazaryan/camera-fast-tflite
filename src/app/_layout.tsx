@@ -40,6 +40,7 @@ function AppContent() {
               <Stack.Protected guard={!!token}>
                 <Stack.Screen name="(tabs)" />
                 <Stack.Screen name="camera" />
+                <Stack.Screen name="single-hystory" />
               </Stack.Protected>
               <Stack.Protected guard={!token}>
                 <Stack.Screen name="registration" />

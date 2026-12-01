@@ -19,7 +19,7 @@ import {
 import moment from 'moment';
 import Input from '@/src/components/form/Input';
 import { Ionicons } from '@expo/vector-icons';
-import { useFocusEffect } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Swipeable } from 'react-native-gesture-handler';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -245,35 +245,47 @@ export default function HistoryScreen() {
               )}
             </View>
           </TouchableOpacity>
-          {imageUrl ? (
-            <Image
-              source={{ uri: imageUrl, }}
-              style={styles.imageThumbnail}
-            />
-          ) : (
-            <View style={styles.iconContainer}>
-              <Ionicons
-                name="cube-outline"
-                size={26}
-                color="#38bdf8"
+          <TouchableOpacity
+            style={styles.cardDetails}
+            activeOpacity={0.75}
+            accessibilityRole="button"
+            accessibilityLabel={t('historyDetail.open', { name: item.name })}
+            onPress={() => router.push({
+              pathname: '/single-hystory',
+              params: { id: item.id },
+            })}
+          >
+            {imageUrl ? (
+              <Image
+                source={{ uri: imageUrl, }}
+                style={styles.imageThumbnail}
               />
+            ) : (
+              <View style={styles.iconContainer}>
+                <Ionicons
+                  name="cube-outline"
+                  size={26}
+                  color="#38bdf8"
+                />
+              </View>
+            )}
+
+            <View style={styles.content}>
+              <Text style={styles.name} numberOfLines={1}>
+                {item.name}
+              </Text>
+              <Text style={styles.date}>
+                {moment(item.createdAt).locale(dateLocale).format('D MMMM, HH:mm')}
+              </Text>
             </View>
-          )}
 
-          <View style={styles.content}>
-            <Text style={styles.name} numberOfLines={1}>
-              {item.name}
-            </Text>
-            <Text style={styles.date}>
-              {moment(item.createdAt).locale(dateLocale).format('D MMMM, HH:mm')}
-            </Text>
-          </View>
-
-          <View style={styles.rightContainer}>
-            <Text style={styles.confidence}>
-              {Math.round(item.confidence * 100)}%
-            </Text>
-          </View>
+            <View style={styles.rightContainer}>
+              <Text style={styles.confidence}>
+                {Math.round(item.confidence * 100)}%
+              </Text>
+              <Ionicons name="chevron-forward" size={18} color="#64748b" />
+            </View>
+          </TouchableOpacity>
         </View>
       </Swipeable>
     );
@@ -508,6 +520,13 @@ const styles = StyleSheet.create({
   selectedCard: {
     borderColor:
       'rgba(56, 189, 248, 0.6)',
+  },
+
+  cardDetails: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    minHeight: 52,
   },
 
   checkboxButton: {

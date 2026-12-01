@@ -78,7 +78,7 @@ export default function TabLayout() {
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="settings" size={size - 2} color={color} />
           ),
-          tabBarLabel: t('SettingsShort'),
+          tabBarLabel: t('Settings'),
         }}
       />
     </Tabs>
