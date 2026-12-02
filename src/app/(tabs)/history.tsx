@@ -1,7 +1,7 @@
 import 'moment/locale/hy-am';
 import 'moment/locale/ru';
 import {
-  useCallback,
+  useCallback, useEffect,
   useRef,
   useState,
 } from 'react';
@@ -49,11 +49,16 @@ export default function HistoryScreen() {
     }));
   }, [search]);
 
+  // useEffect(() => {
+  //   getRecognitions();
+  //   // setSelectedIds([]);
+  // }, [search]);
+
   useFocusEffect(
     useCallback(() => {
       getRecognitions();
       setSelectedIds([]);
-    }, []),
+    }, [search]),
   );
 
   const isLoading = requestMessage === 'request';
