@@ -42,6 +42,15 @@ class FilePicker {
     };
   }
 
+  // Re-encode to a small JPEG so uploads don't depend on the source format (iOS gives HEIC/PNG originals).
+  static async toJpegFile(file: File, maxSize = 512): Promise<File> {
+    const result = await ImageManipulator.manipulate(file.uri)
+      .resize({ width: maxSize })
+      .renderAsync();
+    const saved = await result.saveAsync({ format: SaveFormat.JPEG, compress: 0.8 });
+    return new File(saved.uri);
+  }
+
   static async assetsToFiles(assets?: ImagePicker.ImagePickerAsset[] | null): Promise<File[]> {
     if (!assets) {
       return [];

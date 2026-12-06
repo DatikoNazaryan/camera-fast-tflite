@@ -50,9 +50,9 @@ export function useRecognitionSpeech(enabled: boolean, language: string) {
       player.pause();
       await Speech.stop();
       const isArmenian = language !== 'en' && language !== 'ru';
-      if (isArmenian) {
-        await setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: false });
-      }
+      // Without the playback category iOS speaks through the quiet ambient session
+      // (and goes silent with the mute switch on), so set it for TTS too.
+      await setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: false });
       if (request !== requestRef.current || !enabledRef.current || !focusedRef.current) return;
       if (isArmenian) {
         const clip = hyClips[id];
@@ -63,6 +63,7 @@ export function useRecognitionSpeech(enabled: boolean, language: string) {
         Speech.speak(text, {
           language: language === 'ru' ? 'ru-RU' : 'en-US',
           rate: 0.9,
+          volume: 1,
           onError: error => {
             if (request === requestRef.current) lastSpokenRef.current = '';
             console.warn('Could not speak recognition:', error);

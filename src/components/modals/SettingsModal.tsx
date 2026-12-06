@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
 import {
   ActivityIndicator,
+  Keyboard,
+  KeyboardAvoidingView,
   Modal,
+  Platform,
   Pressable,
   StyleSheet,
   Text,
@@ -119,13 +122,18 @@ export default function SettingsModal(props: SettingsModalProps) {
       animationType="fade"
       onRequestClose={handleClose}
     >
+      <KeyboardAvoidingView
+        style={styles.keyboardAvoider}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
       <Pressable
         style={styles.modalOverlay}
         onPress={handleClose}
       >
         <Pressable
           style={styles.modalContainer}
-          onPress={(event) => event.stopPropagation()}
+          onPress={Keyboard.dismiss}
+          accessible={false}
         >
           <View style={styles.modalHeader}>
             <Text style={styles.modalTitle}>
@@ -348,11 +356,16 @@ export default function SettingsModal(props: SettingsModalProps) {
           )}
         </Pressable>
       </Pressable>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }
 
 const styles = StyleSheet.create({
+  keyboardAvoider: {
+    flex: 1,
+  },
+
   modalOverlay: {
     flex: 1,
     backgroundColor:

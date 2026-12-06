@@ -14,7 +14,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import Toast from 'react-native-simple-toast';
 import Api, { API_URL } from '@src/Api';
-import { changeLanguageAndReload } from '@/src/locales/i18n';
+import { changeLanguage } from '@/src/locales/i18n';
 import { useAppDispatch, useAppSelector, } from '@src/store';
 import { logOut, updateUserRequest, updateAvatarRequest, } from '@/src/store/actions/authenticationAction';
 import SettingsModal from '@/src/components/modals/SettingsModal';
@@ -22,6 +22,7 @@ import AccountSection from '@/src/components/settings/AccountSection';
 import LanguageSection from '@/src/components/settings/LanguageSection';
 import DangerSection from '@/src/components/settings/DangerSection';
 import FilePickerModal from '@/src/components/modals/FilePickerModal';
+import FilePicker from '@src/utils/FilePicker';
 
 export type ModalType =
   | 'name'
@@ -41,10 +42,12 @@ export default function SettingsScreen() {
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [isUpdating, setIsUpdating] = useState(false);
+  // Bumped after each upload: the avatar URL may not change, and iOS caches images by URL.
+  const [avatarVersion, setAvatarVersion] = useState(() => Date.now());
   const handleChangeLanguage = useCallback(
     (lng: string) => {
       setLanguage(lng);
-      changeLanguageAndReload(lng);
+      void changeLanguage(lng);
     },
     [],
   );
@@ -62,8 +65,10 @@ export default function SettingsScreen() {
         return;
       }
 
-      await dispatch(updateAvatarRequest({ avatar: files[0], }),
+      const avatar = await FilePicker.toJpegFile(files[0]);
+      await dispatch(updateAvatarRequest({ avatar }),
       ).unwrap();
+      setAvatarVersion(Date.now());
 
       Toast.show(
         t('settings.avatarUpdated'),
@@ -168,7 +173,9 @@ export default function SettingsScreen() {
     setConfirmPassword('');
   }, []);
 
-  const avatarUrl = user?.avatar ? `${API_URL}${user.avatar}` : null;
+  const avatarUrl = user?.avatar
+    ? `${API_URL}${user.avatar}${user.avatar.includes('?') ? '&' : '?'}v=${avatarVersion}`
+    : null;
 
   return (
     <View style={styles.container}>

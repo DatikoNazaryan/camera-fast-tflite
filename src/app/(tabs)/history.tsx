@@ -15,6 +15,8 @@ import {
   Animated,
   Alert,
   RefreshControl, ActivityIndicator,
+  Keyboard,
+  TouchableWithoutFeedback,
 } from 'react-native';
 import moment from 'moment';
 import Input from '@/src/components/form/Input';
@@ -297,6 +299,7 @@ export default function HistoryScreen() {
   };
 
   return (
+    <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
     <View style={styles.container}>
       <LinearGradient
         colors={['#0f172a', '#1e293b', '#334155',]}
@@ -403,6 +406,8 @@ export default function HistoryScreen() {
               styles.list
             }
             showsVerticalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
+            keyboardDismissMode="on-drag"
             onEndReachedThreshold={0.3}
             onEndReached={() => {
               if (historyListData.page < historyListData.totalPages && requestMessage !== 'request') {
@@ -417,6 +422,7 @@ export default function HistoryScreen() {
         )}
       </LinearGradient>
     </View>
+    </TouchableWithoutFeedback>
   );
 }
 

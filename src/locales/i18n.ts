@@ -2,7 +2,6 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { getLocales } from 'expo-localization';
 import secureStorage from '@/src/utils/secureStorage';
-import * as Updates from 'expo-updates';
 
 const deviceLanguage =
   secureStorage.getString('language') ||
@@ -42,19 +41,11 @@ if (!i18n.isInitialized) {
   });
 }
 
-export function changeLanguageAndReload(language: string) {
+// Switch in place: reloading the JS runtime crashes on iOS
+// (vision-camera-resize-plugin frees buffers of the destroyed runtime).
+export function changeLanguage(language: string) {
   secureStorage.setString('language', language);
-
-  Updates.reloadAsync({
-    reloadScreenOptions: {
-      fade: true,
-      spinner: {
-        enabled: true,
-        color: '#443A95',
-        size: 'medium',
-      },
-    },
-  }).catch(console.error);
+  return i18n.changeLanguage(language).catch(console.error);
 }
 
 export const { t } = i18n;
